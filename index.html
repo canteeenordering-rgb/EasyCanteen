@@ -1,0 +1,2842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173f35">
+<title>EasyCanteen | Pre-order made easy</title>
+
+<style>
+:root {
+    --green:#173f35;
+    --green2:#245b49;
+    --lime:#d8edb2;
+    --cream:#fbf8f0;
+    --paper:#fffefa;
+    --ink:#202b25;
+    --muted:#69756d;
+    --line:#e8e7dc;
+    --orange:#b86b38;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:Arial,sans-serif;
+}
+
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+
+.wrap {
+    width:min(1120px,calc(100% - 36px));
+    margin:auto;
+}
+
+.topbar {
+    background:var(--green);
+    color:white;
+    text-align:center;
+    padding:10px;
+    font-size:13px;
+}
+
+.nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    gap:15px;
+}
+
+.brand {
+    font-size:22px;
+    font-weight:900;
+    color:var(--green);
+    text-decoration:none;
+}
+
+.navlinks {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.navlinks a {
+    text-decoration:none;
+    color:var(--green);
+    font-weight:bold;
+}
+
+.btn {
+    border:0;
+    border-radius:999px;
+    padding:12px 19px;
+    background:var(--green);
+    color:white;
+    font-weight:bold;
+}
+
+.btn:hover { background:var(--green2); }
+
+.btn.outline {
+    background:transparent;
+    color:var(--green);
+    border:1px solid var(--green);
+}
+
+.hero {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+    padding:45px 0;
+}
+
+.hero h1 {
+    font-size:clamp(40px,6vw,65px);
+    color:var(--green);
+    line-height:1.05;
+}
+
+.hero h1 span { color:var(--orange); }
+
+.hero p {
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.hero-photo {
+    height:340px;
+    border-radius:25px;
+    overflow:hidden;
+    background:#e5ebdc;
+}
+
+.hero-photo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.section { padding:35px 0; }
+
+.section h2 {
+    color:var(--green);
+    font-size:32px;
+}
+
+.section-head { margin-bottom:22px; }
+
+.section-head p { color:var(--muted); }
+
+.filters {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.filter {
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:9px 17px;
+    background:white;
+    color:var(--green);
+    font-weight:bold;
+}
+
+.filter.active {
+    background:var(--green);
+    color:white;
+}
+
+.menu-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.food-card {
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.food-img {
+    height:180px;
+    background:#f0f1e9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.food-img img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+}
+
+.food-info { padding:15px; }
+
+.food-title-row {
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+}
+
+.food-title-row h3 {
+    margin:0;
+    color:var(--green);
+}
+
+.price {
+    color:var(--orange);
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.food-info p {
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.5;
+}
+
+.stock-display {
+    font-weight:bold;
+    color:var(--green);
+}
+
+.out-stock { color:#b42318; }
+
+.food-actions {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.tag {
+    background:#edf2e6;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.add-btn {
+    border:0;
+    border-radius:50%;
+    width:38px;
+    height:38px;
+    background:var(--lime);
+    color:var(--green);
+    font-size:22px;
+    font-weight:bold;
+}
+
+.footer {
+    margin-top:45px;
+    background:var(--green);
+    color:white;
+    padding:30px 0;
+}
+
+.overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#13251fd1;
+    z-index:10;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    overflow:auto;
+}
+
+.overlay.show { display:flex; }
+
+.modal {
+    background:white;
+    width:min(600px,100%);
+    max-height:92vh;
+    overflow:auto;
+    border-radius:22px;
+    padding:23px;
+}
+
+.modal-head {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.modal h2 { color:var(--green); }
+
+.close {
+    border:0;
+    border-radius:50%;
+    width:34px;
+    height:34px;
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin:14px 0;
+}
+
+.field label {
+    font-size:13px;
+    font-weight:bold;
+    color:var(--green);
+}
+
+.field input,
+.field select,
+.field textarea {
+    padding:12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    width:100%;
+}
+
+.custom-options {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.choice {
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:9px 13px;
+    background:white;
+}
+
+.choice.selected {
+    background:var(--green);
+    color:white;
+}
+
+.cart-line {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.cart-line small {
+    display:block;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.qty {
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.qty button {
+    border:0;
+    border-radius:50%;
+    width:27px;
+    height:27px;
+    background:var(--lime);
+}
+
+.total-row {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    font-weight:bold;
+    color:var(--green);
+}
+
+.notice {
+    background:#fff3df;
+    padding:12px;
+    border-radius:10px;
+    font-size:13px;
+    color:#79552e;
+    margin:12px 0;
+}
+
+.cart-float {
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:5;
+}
+
+.empty {
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+}
+
+.auth-switch {
+    text-align:center;
+    margin-top:15px;
+}
+
+.auth-message {
+    font-size:13px;
+    color:var(--muted);
+}
+
+[hidden] { display:none !important; }
+
+/* ADMIN SECTION NAVIGATION */
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 20px;padding:10px;background:#f3f1e8;border:1px solid #e5e4da;border-radius:14px}
+.admin-nav button{border:1px solid transparent;background:transparent;color:#315344;border-radius:9px;padding:10px 13px;font-weight:650;cursor:pointer}
+.admin-nav button.active{background:#234638;color:#fffefa;box-shadow:0 3px 10px #203e3218}
+.admin-panel[hidden]{display:none!important}
+.admin-panel{animation:adminPanelIn .16s ease-out}
+@keyframes adminPanelIn{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-nav button{padding:10px 7px;font-size:12px}}
+
+/* ADMIN DASHBOARD */
+.admin-btn { background:var(--orange); color:white; border:0; border-radius:999px; padding:12px 16px; font-weight:bold; }
+.admin-order { border:1px solid var(--line); border-radius:14px; padding:15px; margin:14px 0; background:#fff; }
+.admin-order-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+.admin-order-meta { color:var(--muted); font-size:13px; line-height:1.6; }
+.admin-status-row { display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+.admin-status-row select { padding:9px; border:1px solid var(--line); border-radius:9px; }
+.admin-section-title { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.admin-overview-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0 24px; }
+.admin-stat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; min-width:0; }
+.admin-stat-label { color:var(--muted); font-size:12px; font-weight:bold; margin-bottom:8px; }
+.admin-stat-value { color:var(--green); font-size:25px; font-weight:900; overflow-wrap:anywhere; }
+.admin-stat-note { color:var(--muted); font-size:11px; margin-top:5px; }
+@media(max-width:650px) { .admin-overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .admin-stat { padding:12px; } .admin-stat-value { font-size:21px; } }
+
+
+@media(max-width:800px) {
+    .hero { grid-template-columns:1fr; }
+    .menu-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:520px) {
+    .wrap { width:calc(100% - 24px); }
+    .navlinks a { display:none; }
+    .menu-grid {
+        grid-template-columns:1fr 1fr;
+        gap:9px;
+    }
+    .food-img { height:130px; }
+    .food-info { padding:10px; }
+    .food-title-row h3 { font-size:14px; }
+    .price { font-size:13px; }
+}
+
+.customer-order-notice { display:none; padding:12px 14px; margin:12px 0; border-radius:10px; background:#e8f5e9; color:#176b35; border:1px solid #b7dfc0; font-weight:600; }
+.customer-order-notice.show { display:block; }
+
+
+/* MOBILE LAYOUT IMPROVEMENTS */
+html { -webkit-text-size-adjust: 100%; }
+img { max-width:100%; }
+.wrap, .section, main, header, footer { min-width:0; }
+.food-card, .admin-stat, .admin-order, .modal, .cart-line { min-width:0; }
+button, .btn, input, select, textarea { max-width:100%; }
+input, select, textarea { min-width:0; }
+
+@media (max-width: 700px) {
+  body { font-size:15px; }
+  .wrap { width:calc(100% - 28px); }
+  .topbar { padding:8px 12px; text-align:center; font-size:12px; }
+  .nav { gap:10px; flex-wrap:wrap; padding-top:12px; padding-bottom:12px; }
+  .brand { font-size:19px; }
+  .navlinks { width:100%; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+  .navlinks a { display:inline-flex; font-size:13px; padding:7px 9px; }
+  .hero { grid-template-columns:minmax(0,1fr) !important; gap:18px; }
+  .hero-photo { width:100%; max-width:100%; }
+  .section { padding-top:22px; padding-bottom:22px; }
+  .section-head { gap:10px; align-items:flex-start; flex-wrap:wrap; }
+  .menu-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px; }
+  .food-card { overflow:hidden; }
+  .food-img { width:100%; height:clamp(125px, 38vw, 180px); display:flex; align-items:center; justify-content:center; }
+  .food-img img { width:100%; height:100%; object-fit:contain; object-position:center; }
+  .food-info { padding:10px; }
+  .food-title-row { gap:6px; flex-wrap:wrap; }
+  .food-title-row h3 { font-size:14px; line-height:1.3; overflow-wrap:anywhere; }
+  .food-actions { gap:7px; flex-wrap:wrap; }
+  .food-actions button, .add-btn { min-height:40px; }
+  .filters { display:flex; gap:7px; overflow-x:auto; padding:4px 0 10px; max-width:100%; -webkit-overflow-scrolling:touch; }
+  .filters > * { flex:0 0 auto; }
+  .cart-float { right:12px; bottom:88px; z-index:30; }
+  .modal { width:calc(100% - 20px) !important; max-width:520px; max-height:90vh; overflow-y:auto; padding:16px; }
+  .modal-head { gap:8px; flex-wrap:wrap; }
+  .field { min-width:0; }
+  .field input, .field select, .field textarea, input, select, textarea { width:100%; }
+  .cart-line { gap:8px; flex-wrap:wrap; }
+  .total-row { gap:12px; }
+  .admin-overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px; }
+  .admin-stat { padding:11px; }
+  .admin-stat-value { font-size:clamp(17px,5vw,22px); }
+  .admin-section-title { align-items:flex-start; }
+  .admin-order { padding:12px; }
+  .admin-order-head { gap:8px; }
+  .admin-status-row { align-items:stretch; }
+  .admin-status-row select, .admin-status-row button { min-height:40px; }
+  table { display:block; max-width:100%; overflow-x:auto; white-space:nowrap; }
+}
+
+@media (max-width: 380px) {
+  .wrap { width:calc(100% - 20px); }
+  .menu-grid { grid-template-columns:1fr !important; }
+  .food-img { height:180px; }
+  .navlinks { justify-content:flex-start; }
+  .admin-overview-grid { grid-template-columns:1fr 1fr !important; }
+  .admin-stat-value { font-size:17px; }
+}
+
+
+/* EASY CANTEEN — MODERN MINIMALIST + ELEGANT SOPHISTICATED THEME */
+:root {
+  --green:#234638;
+  --green2:#315b49;
+  --lime:#dce7d8;
+  --cream:#f5f3ec;
+  --paper:#fffefa;
+  --ink:#26332c;
+  --muted:#788078;
+  --line:#e5e4da;
+  --orange:#b69a62;
+}
+body { background:#f5f3ec; color:var(--ink); font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing:.005em; }
+.topbar { background:#203e32; color:#f8f5ec; padding:9px 14px; letter-spacing:.08em; text-transform:uppercase; font-size:10px; }
+.nav { padding:20px 0; }
+.brand { color:#234638; font-family:Georgia,serif; font-size:25px; letter-spacing:-.035em; }
+.navlinks { gap:11px; }
+.navlinks a { color:#345443; font-weight:600; font-size:13px; }
+.btn,.admin-btn { background:#234638; color:#fffefa; border:1px solid #234638; border-radius:10px; padding:12px 19px; font-weight:650; letter-spacing:.01em; box-shadow:0 4px 12px #203e3214; transition:background .18s ease, transform .18s ease, box-shadow .18s ease; }
+.btn:hover,.admin-btn:hover { background:#315b49; transform:translateY(-1px); box-shadow:0 7px 16px #203e3220; }
+.btn.outline { background:transparent; color:#234638; border:1px solid #b8c2b7; box-shadow:none; }
+.hero { padding:58px 0 52px; gap:46px; }
+.hero h1 { color:#234638; font-family:Georgia,serif; font-weight:500; letter-spacing:-.045em; line-height:1.04; }
+.hero h1 span { color:#a58a54; }
+.hero p { color:#737c73; max-width:490px; }
+.hero-photo { border-radius:8px 42px 8px 42px; background:#e7e9df; box-shadow:0 18px 42px #26332c12; }
+.section { padding:42px 0; }
+.section h2 { color:#234638; font-family:Georgia,serif; font-weight:500; letter-spacing:-.025em; }
+.section-head p { color:#788078; }
+.filters { gap:8px; }
+.filter { background:#fbfaf5; border:1px solid #dedfd5; color:#365343; border-radius:8px; font-weight:600; padding:9px 15px; }
+.filter.active { background:#234638; border-color:#234638; color:#fffefa; }
+.menu-grid { gap:20px; }
+.food-card { background:#fffefa; border:1px solid #e4e4da; border-radius:15px; box-shadow:0 5px 18px #26332c08; transition:transform .2s ease, box-shadow .2s ease; }
+.food-card:hover { transform:translateY(-3px); box-shadow:0 13px 28px #26332c12; }
+.food-img { background:#eeeee6; height:195px; }
+.food-img img { padding:7px; }
+.food-info { padding:17px; }
+.food-title-row h3 { color:#294b3a; font-weight:650; letter-spacing:-.015em; }
+.price { color:#987b43; font-weight:750; }
+.food-info p { color:#7a8279; line-height:1.6; }
+.stock-display { color:#45634e; }
+.tag { background:#edf1e9; color:#48604d; border:1px solid #e1e8de; border-radius:6px; letter-spacing:.025em; }
+.add-btn { border-radius:9px; background:#e2e9df; color:#234638; width:40px; height:40px; }
+.add-btn:hover { background:#234638; color:white; }
+.footer { background:#203e32; padding:36px 0; }
+.modal { background:#fffefa; border:1px solid #e7e5da; border-radius:18px; box-shadow:0 24px 70px #101b1640; padding:25px; }
+.modal h2 { color:#234638; font-family:Georgia,serif; font-weight:500; }
+.close { background:#eef0e9; color:#294b3a; }
+.field label { color:#385744; }
+.field input,.field select,.field textarea,.admin-status-row select,input,select,textarea { border:1px solid #dfe2d8; border-radius:9px; background:#fffefa; color:#26332c; padding:11px 12px; }
+.field input:focus,.field select:focus,.field textarea:focus,input:focus,select:focus,textarea:focus { outline:2px solid #c8d5c7; border-color:#8fa995; }
+.choice { border:1px solid #dfe2d8; border-radius:8px; color:#345443; }
+.choice.selected { background:#234638; color:white; }
+.qty button { background:#e2e9df; color:#234638; }
+.total-row { color:#234638; border-top:1px solid #e8e7de; }
+.notice { background:#f2eee2; color:#75613a; border:1px solid #e9e1cc; border-radius:9px; }
+.cart-float { bottom:28px; right:26px; z-index:30; }
+.cart-float.btn { border-radius:12px; padding:14px 20px; background:#234638; }
+.admin-order,.admin-stat { background:#fffefa; border:1px solid #e5e4da; border-radius:13px; box-shadow:0 4px 14px #26332c08; }
+.admin-stat-label { color:#788078; letter-spacing:.04em; text-transform:uppercase; font-size:10px; }
+.admin-stat-value { color:#234638; font-family:Georgia,serif; font-weight:500; }
+.admin-order-meta { color:#788078; }
+.admin-section-title { color:#234638; }
+.customer-order-notice { background:#edf2e9; color:#315b40; border:1px solid #d8e4d5; border-radius:9px; }
+@media(max-width:700px) {
+ .hero { padding:30px 0 25px; gap:20px; }
+ .hero-photo { height:250px; border-radius:8px 28px 8px 28px; }
+ .menu-grid { gap:11px; }
+ .food-card { border-radius:12px; }
+ .food-img { height:clamp(125px,38vw,175px); }
+ .food-info { padding:11px; }
+ .cart-float { right:14px; bottom:88px; }
+ .navlinks { justify-content:flex-start; }
+}
+
+
+/* Customer hamburger menu */
+.menu-toggle { border:1px solid var(--line); background:var(--paper); color:var(--green); border-radius:12px; padding:9px 13px; font-size:22px; line-height:1; }
+.customer-menu { position:absolute; right:max(18px,calc((100% - 1120px)/2)); top:76px; z-index:100; width:220px; padding:10px; background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:0 14px 35px #173f3520; }
+.customer-menu[hidden] { display:none; }
+.customer-menu button { width:100%; text-align:left; border:0; background:transparent; color:var(--green); padding:12px; border-radius:9px; font-weight:600; }
+.customer-menu button:hover { background:#edf2e9; }
+.review-box { margin-top:12px; padding:14px; border-radius:12px; background:#f4f5ee; }
+.review-box textarea { width:100%; min-height:75px; border:1px solid var(--line); border-radius:10px; padding:10px; margin:8px 0; }
+.review-stars { color:#b88932; letter-spacing:3px; font-size:19px; }
+
+
+.product-details-modal { width:min(620px,100%); max-height:88vh; overflow-y:auto; }
+.product-details-image { width:100%; height:230px; object-fit:contain; background:#f0f0e8; border-radius:13px; padding:10px; }
+.product-details-description { color:var(--muted); line-height:1.7; margin:14px 0; }
+.product-details-price { color:#987b43; font-size:22px; font-weight:750; margin:12px 0; }
+.details-option-list { display:flex; flex-wrap:wrap; gap:8px; margin:9px 0 16px; }
+.details-option-pill { background:#edf1e9; color:#345443; border:1px solid #dfe7dc; border-radius:20px; padding:7px 12px; font-size:13px; }
+.details-review { padding:13px; background:#f4f5ee; border-radius:11px; margin:9px 0; }
+.food-card { cursor:pointer; }
+.food-card button { cursor:pointer; }
+
+
+/* RESPONSIVE POLISH — phone, tablet, laptop and wide desktop */
+html { scroll-behavior:smooth; }
+body { min-width:320px; }
+.wrap { width:min(1180px, calc(100% - clamp(20px, 5vw, 56px))); }
+.hero h1 { font-size:clamp(2.25rem, 5.2vw, 4.4rem); }
+.section h2 { font-size:clamp(1.65rem, 3.2vw, 2.45rem); }
+.menu-grid { grid-template-columns:repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
+.food-card { display:flex; flex-direction:column; min-height:100%; }
+.food-info { display:flex; flex-direction:column; flex:1; }
+.food-actions { margin-top:auto; }
+.food-img { height:clamp(150px, 19vw, 220px); }
+.product-details-modal { width:min(680px, calc(100vw - 32px)); }
+.product-details-image { max-height:clamp(180px, 36vw, 300px); }
+.admin-order { overflow-wrap:anywhere; }
+.admin-panel { min-width:0; }
+#adminVariantsList > h4 { color:var(--green); letter-spacing:.01em; }
+#adminVariantsList .admin-order { align-items:center; }
+#adminVariantsList input { max-width:100%; }
+@media (min-width:1200px) {
+  .hero { grid-template-columns:1.02fr .98fr; }
+  .menu-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:900px) {
+  .wrap { width:calc(100% - 32px); }
+  .hero { gap:26px; }
+  .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .admin-overview-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:700px) {
+  .wrap { width:calc(100% - 26px); }
+  .nav { align-items:center; }
+  .brand { font-size:clamp(19px, 5vw, 23px); }
+  .hero h1 { font-size:clamp(2.2rem, 9vw, 3.4rem); }
+  .menu-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .food-img { height:clamp(125px, 34vw, 180px); }
+  .food-info { padding:clamp(9px, 2.5vw, 13px); }
+  .product-details-modal { width:calc(100vw - 20px); padding:16px; }
+  .admin-nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #adminVariantsList .admin-order { align-items:stretch; }
+  #adminVariantsList .admin-order > label { flex:1 1 130px; }
+  #adminVariantsList .admin-order > label input { width:100% !important; }
+  #adminVariantsList .admin-order > button { flex:1 1 100%; min-height:42px; }
+}
+@media (max-width:420px) {
+  .menu-grid { gap:8px; }
+  .food-img { height:128px; }
+  .food-title-row h3 { font-size:13px; }
+  .price { font-size:13px; }
+  .food-actions .btn { padding:9px 11px; }
+  .cart-float { right:10px; bottom:76px; }
+  .admin-nav button { font-size:11px; padding:9px 5px; }
+  .admin-overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+
+
+/* Combined single-file login gate */
+.auth-gate{min-height:100vh;background:#f5f3ec;color:#26332c;display:grid;place-items:center;padding:22px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.auth-shell{width:min(960px,100%);min-height:590px;background:#fffefa;border:1px solid #e5e4da;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 20px 60px #26332c12}
+.auth-welcome{background:#234638;color:#fffefa;padding:clamp(28px,5vw,58px);display:flex;flex-direction:column;justify-content:space-between}
+.auth-brand{font:500 28px Georgia,serif;letter-spacing:-.03em}.auth-welcome h1{font:500 clamp(36px,5vw,56px)/1.06 Georgia,serif;margin:45px 0 16px}.auth-welcome h1 span{color:#d9c79e}.auth-welcome p{color:#e2e8df;line-height:1.75;max-width:360px}.auth-welcome small{color:#d1dbd1}
+.auth-form-side{padding:clamp(25px,5vw,56px);display:flex;flex-direction:column;justify-content:center}.auth-form-side h2{font:500 32px Georgia,serif;color:#234638;margin:0 0 8px}.auth-sub{color:#788078;margin:0 0 25px;line-height:1.6}.auth-field{margin:15px 0}.auth-field label{display:block;font-size:13px;font-weight:700;color:#234638;margin-bottom:7px}.auth-field input{width:100%;padding:13px 14px;border:1px solid #e5e4da;border-radius:10px;background:white;font:inherit;color:#26332c}.auth-field input:focus{outline:2px solid #c8d5c7;border-color:#8fa995}.auth-submit{width:100%;border:0;border-radius:10px;padding:14px 18px;background:#234638;color:white;font-weight:700;font:inherit;cursor:pointer;margin-top:8px}.auth-submit:disabled{opacity:.6;cursor:wait}.auth-switch{text-align:center;color:#788078;font-size:14px;margin-top:20px}.auth-switch button{border:0;background:none;color:#234638;font-weight:700;text-decoration:underline;cursor:pointer;font:inherit}.auth-message-box{padding:12px;border-radius:9px;background:#f2eee2;color:#75613a;font-size:13px;line-height:1.5;margin:12px 0}.auth-message-box.error{background:#fff0ee;color:#9b3026}
+#appContent[hidden],#authGate[hidden]{display:none!important}
+@media(max-width:700px){.auth-gate{padding:12px}.auth-shell{grid-template-columns:1fr;min-height:0}.auth-welcome{padding:22px 25px}.auth-welcome h1{font-size:35px;margin:25px 0 10px}.auth-welcome p{margin:0}.auth-welcome small{display:none}.auth-form-side{padding:28px 24px}.auth-form-side h2{font-size:29px}}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="authGate" class="auth-gate">
+  <div class="auth-shell">
+    <aside class="auth-welcome">
+      <div class="auth-brand">🌿 EasyCanteen</div>
+      <div><h1>Good food.<br><span>Easier breaks.</span></h1><p>Sign in to pre-order your Filipino favorites, choose your pickup schedule, and make the most of your break.</p></div>
+      <small>Freshly prepared favorites · Pre-order and skip the line</small>
+    </aside>
+    <main class="auth-form-side">
+      <section id="loginPanel">
+        <h2>Welcome back</h2><p class="auth-sub">Log in to your student account to continue.</p>
+        <form id="loginForm">
+          <div class="auth-field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+          <div class="auth-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+          <button class="auth-submit" type="submit">Log In</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <button id="showSignup" type="button">Create account</button></p>
+      </section>
+      <section id="signupPanel" hidden>
+        <h2>Create account</h2><p class="auth-sub">Register once to start ordering from EasyCanteen.</p>
+        <form id="signupForm">
+          <div class="auth-field"><label for="fullName">Full name</label><input id="fullName" type="text" autocomplete="name" required></div>
+          <div class="auth-field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required></div>
+          <div class="auth-field"><label for="signupPassword">Password (at least 6 characters)</label><input id="signupPassword" type="password" minlength="6" autocomplete="new-password" required></div>
+          <button class="auth-submit" type="submit">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <button id="showLogin" type="button">Log in</button></p>
+      </section>
+      <div id="authMessage" class="auth-message-box" hidden role="status" aria-live="polite"></div>
+    </main>
+  </div>
+</div>
+<div id="appContent" hidden>
+
+
+<div class="topbar">
+    Freshly prepared favorites · Pre-order and skip the line
+</div>
+
+<header class="wrap nav">
+    <a class="brand" href="#home">🌿 EasyCanteen</a>
+
+    <nav class="navlinks">
+        <a href="#menu">Our Menu</a>
+        <button class="admin-btn" id="adminDashboardButton" type="button" hidden>Admin Dashboard</button>
+        <button id="myOrdersButton" type="button" hidden>My Orders</button><button id="accountNav" type="button" hidden>Student account</button>
+        <button class="menu-toggle" id="customerMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </nav>
+</header>
+<div class="customer-menu" id="customerMenu" hidden>
+    <button type="button" id="menuOrdersButton">▤ Previous Orders</button>
+    <button type="button" id="menuProfileButton">♙ Profile</button>
+    <button type="button" id="menuLogoutButton">↪ Log Out</button>
+    <button type="button" id="menuLoginButton" hidden>Log In</button>
+</div>
+
+<main>
+
+<section class="wrap hero" id="home">
+    <div>
+        <p>♡ GOOD FOOD, LESS WAITING</p>
+
+        <h1>Gutom Kana?<span> Order Na!</span></h1>
+
+        <p>
+            Order your Filipino favorites ahead of time.
+            Choose your food and pickup schedule, then enjoy
+            more of your break.
+        </p>
+
+        <a href="#menu" class="btn">Pre-order now →</a>
+    </div>
+
+    <div class="hero-photo">
+        <img src="Images/logo.jpg" alt="EasyCanteen">
+    </div>
+</section>
+
+<section class="wrap section" id="menu">
+
+    <div class="section-head">
+        <h2>Find your next favorite.</h2>
+        <p>Choose from our available food, drinks, and snacks.</p>
+    </div>
+
+    <div class="filters" id="filters"></div>
+
+    <div class="menu-grid" id="menuGrid">
+        <p>Loading products...</p>
+    </div>
+
+</section>
+
+<section class="wrap section" id="customerReviews">
+    <h2>What customers say</h2>
+    <p class="auth-message">Honest feedback from completed orders, shared anonymously.</p>
+    <div id="publicReviews"><div class="empty">Loading reviews...</div></div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="wrap">
+        <h3>EasyCanteen 🍽️</h3>
+        <p>Good food. Easier breaks.</p>
+    </div>
+</footer>
+
+<button class="btn cart-float" id="cartButton">
+    🛒 Cart <span id="cartCount">0</span>
+</button>
+
+<!-- CUSTOMER PROFILE -->
+<div class="overlay" id="profileModal">
+  <div class="modal">
+    <div class="modal-head"><div><h2>My Profile</h2><p>Your account information</p></div><button class="close" type="button" data-close="profileModal">×</button></div>
+    <p><strong>Email:</strong> <span id="profileEmail">Not logged in</span></p>
+    <p class="auth-message">Your account details are private and are not shown with public reviews.</p>
+  </div>
+</div>
+
+<!-- CUSTOMER ORDER HISTORY -->
+<div class="overlay" id="ordersModal">
+    <div class="modal">
+        <div class="modal-head">
+            <div>
+                <h2>My Orders</h2>
+                <p>Your previous orders and their current status.</p>
+            </div>
+            <button class="close" type="button" data-close="ordersModal">×</button>
+        </div>
+        <div id="customerOrderNotice" class="customer-order-notice" role="status" aria-live="polite"></div>
+        <div id="ordersList">
+            <div class="empty">Loading your orders...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="overlay" id="adminModal">
+    <div class="modal" style="width:min(900px,100%)">
+        <div class="modal-head">
+            <div>
+                <h2>EasyCanteen Admin Dashboard</h2>
+                <p>View customer orders and update their status.</p>
+            </div>
+            <button class="close" type="button" data-close="adminModal">×</button>
+        </div>
+        <nav class="admin-nav" aria-label="Admin dashboard sections">
+            <button type="button" class="active" data-admin-tab="overview">Dashboard Overview</button>
+            <button type="button" data-admin-tab="orders">Customer Orders</button>
+            <button type="button" data-admin-tab="sales">Sales Report</button>
+            <button type="button" data-admin-tab="reviews">Product Reviews</button>
+            <button type="button" data-admin-tab="stock">Stock Management</button>
+            <button type="button" data-admin-tab="lowstock">Low Stock Alerts</button>
+        </nav>
+        <section class="admin-panel" data-admin-panel="overview">
+        <div class="admin-section-title" style="margin-top:24px">
+            <h3>Overview</h3>
+            <span class="admin-order-meta">Updates when you refresh orders</span>
+        </div>
+        <div id="adminOverview" class="admin-overview-grid">
+            <div class="admin-stat"><div class="admin-stat-label">Orders today</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Paid sales today</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Pending orders</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Preparing orders</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Ready orders</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Completed orders</div><div class="admin-stat-value">—</div></div>
+        </div>
+        <div class="admin-section-title" style="margin-top:24px">
+            <h3>Recent Orders</h3>
+            <span class="admin-order-meta">Latest 5 orders</span>
+        </div>
+        <div id="adminRecentOrders"><div class="empty">Recent orders will appear here.</div></div>
+        </section>
+        <section class="admin-panel" data-admin-panel="orders" hidden>
+        <div class="admin-section-title" style="margin-top:24px">
+            <h3>Customer Orders</h3>
+            <button class="btn outline" type="button" id="refreshAdminOrders">Refresh</button>
+        </div>
+        <div id="adminOrdersList"><div class="empty">Loading orders...</div></div>        </section>
+        <section class="admin-panel" data-admin-panel="sales" hidden>
+        <div class="admin-section-title" style="margin-top:24px">
+            <h3>Sales Report</h3>
+            <label class="admin-order-meta" for="salesReportDate">Select date</label>
+        </div>
+        <div style="margin:10px 0 14px">
+            <input id="salesReportDate" type="date" style="padding:10px;border:1px solid var(--line);border-radius:10px;max-width:220px">
+        </div>
+        <div id="adminSalesReport" class="admin-overview-grid">
+            <div class="admin-stat"><div class="admin-stat-label">Orders</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Total order value</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Paid sales</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Paid orders</div><div class="admin-stat-value">—</div></div>
+            <div class="admin-stat"><div class="admin-stat-label">Unpaid orders</div><div class="admin-stat-value">—</div></div>
+        </div>
+        </section>
+        <section class="admin-panel" data-admin-panel="reviews" hidden>
+            <div class="admin-section-title" style="margin-top:12px">
+                <h3>Product Reviews</h3>
+                <button class="btn outline" type="button" id="refreshAdminReviews">Refresh reviews</button>
+            </div>
+            <p class="admin-order-meta">Customer feedback for completed orders. Anonymous reviews remain anonymous to other customers; admins can see the account name.</p>
+            <div id="adminReviewsList"><div class="empty">Click refresh to load product reviews.</div></div>
+        </section>
+        <section class="admin-panel" data-admin-panel="stock" hidden>
+        <div class="admin-section-title" style="margin-top:24px">
+            <h3>Stock Management</h3>
+            <button class="btn outline" type="button" id="refreshVariants">Refresh stock items</button>
+        </div>
+        <p class="admin-order-meta">Add stock to regular products, each available size, and add-ons. Products with sizes are listed only under Sizes / Variants to avoid duplicate stock entries. Added quantities increase current stock.</p>
+        <div id="adminVariantsList"><div class="empty">Loading stock items...</div></div>
+        </section>
+        <section class="admin-panel" data-admin-panel="lowstock" hidden>
+        <div class="admin-section-title" style="margin-top:24px">
+            <h3>Low Stock Alert</h3>
+            <button class="btn outline" type="button" id="refreshLowStock">Refresh stock</button>
+        </div>
+        <p class="admin-order-meta">Items with 5 or fewer pieces remaining are listed here.</p>
+        <div id="adminLowStock"><div class="empty">Stock alerts will appear here.</div></div>
+        </section>
+    </div>
+</div>
+
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="overlay" id="productDetailsModal">
+  <div class="modal product-details-modal">
+    <div class="modal-head">
+      <div><h2 id="detailsTitle">Product details</h2><p id="detailsCategory"></p></div>
+      <button class="close" type="button" data-close="productDetailsModal">×</button>
+    </div>
+    <div id="detailsContent"></div>
+    <button class="btn" id="detailsChooseOptions" type="button" style="width:100%;margin-top:18px">
+      Choose options &amp; Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- CUSTOMIZATION MODAL -->
+
+<div class="overlay" id="customModal">
+    <div class="modal">
+
+        <div class="modal-head">
+            <div>
+                <h2 id="customTitle">Customize item</h2>
+                <p id="customDescription"></p>
+            </div>
+
+            <button class="close" type="button"
+                data-close="customModal">×</button>
+        </div>
+
+        <div class="field" id="variantField" hidden>
+            <label for="variantSelect">Choose size</label>
+            <select id="variantSelect" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px"></select>
+        </div>
+
+        <div class="field">
+            <label>Add-ons</label>
+
+            <div class="custom-options" id="addonOptions"></div>
+        </div>
+
+        <div class="field">
+            <label>Note (optional)</label>
+            <textarea id="itemNote"></textarea>
+        </div>
+
+        <button class="btn" id="addCustomized" style="width:100%">
+            Add to cart
+        </button>
+
+    </div>
+</div>
+
+<!-- CART MODAL -->
+
+<div class="overlay" id="cartModal">
+    <div class="modal">
+
+        <div class="modal-head">
+            <h2>Your pre-order</h2>
+
+            <button class="close" type="button"
+                data-close="cartModal">×</button>
+        </div>
+
+        <div id="cartContents"></div>
+
+        <div id="checkoutArea" style="display:none">
+
+            <h3>Pickup schedule</h3>
+
+            <div class="field">
+                <label>Pickup date</label>
+                <input type="date" id="orderDate">
+            </div>
+
+            <div class="field">
+                <label>Pickup time</label>
+
+                <select id="orderTime">
+                    <option value="">Choose time</option>
+                    <option>9:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>1:00 PM</option>
+                    <option>2:00 PM</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Contact number</label>
+                <input id="buyerPhone" type="tel">
+            </div>
+
+            <div class="field">
+                <label>Payment method</label>
+
+                <select id="payment">
+                    <option>Cash on pickup</option>
+                    <option>GCash (arrange with staff)</option>
+                </select>
+            </div>
+
+            <button class="btn" id="placeOrder"
+                style="width:100%">
+                Confirm Order
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ORDER CONFIRMATION -->
+
+<div class="overlay" id="confirmModal">
+    <div class="modal">
+
+        <h2>Order summary</h2>
+
+        <div id="receipt"></div>
+
+        <button class="btn" id="doneButton"
+            style="width:100%">
+            Done
+        </button>
+
+    </div>
+</div>
+
+<!-- SUPABASE LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* =====================================
+   1. SUPABASE CONNECTION
+===================================== */
+
+const SUPABASE_URL =
+    "https://tfetziblxdhffpzxiwgx.supabase.co";
+
+// IMPORTANT: Replace this with your actual Supabase Publishable key.
+const SUPABASE_KEY =
+    "sb_publishable_34t5295trPbLU24v-o7lDg_6gDojgUy";
+
+if (!window.supabase) {
+    alert("Supabase library failed to load. Check your internet connection.");
+    throw new Error("Supabase library is unavailable.");
+}
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+/* =====================================
+   2. GLOBAL VARIABLES
+===================================== */
+
+let menuItems = [];
+let productReviewStats = {};
+let publicProductReviews = [];
+let activeCategory = "All";
+let cart = [];
+let currentItem = null;
+let account = null;
+let accountRole = null;
+let customerOrderStatusSnapshot = null;
+let customerOrderPoller = null;
+
+const $ = id => document.getElementById(id);
+
+const peso = value =>
+    "₱" + (Number(value) || 0).toFixed(2);
+
+function showAuthGate() {
+    $("appContent").hidden = true;
+    $("authGate").hidden = false;
+    window.scrollTo(0, 0);
+}
+function showMainApp() {
+    $("authGate").hidden = true;
+    $("appContent").hidden = false;
+}
+function setAuthMessage(text, isError = false) {
+    const box = $("authMessage");
+    box.textContent = text;
+    box.hidden = false;
+    box.classList.toggle("error", isError);
+}
+
+// Login and registration are built into this same index.html file.
+$("showSignup").addEventListener("click", () => {
+    $("loginPanel").hidden = true; $("signupPanel").hidden = false; $("authMessage").hidden = true;
+});
+$("showLogin").addEventListener("click", () => {
+    $("signupPanel").hidden = true; $("loginPanel").hidden = false; $("authMessage").hidden = true;
+});
+$("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+    button.disabled = true; button.textContent = "Logging in...";
+    try {
+        const { error } = await supabaseClient.auth.signInWithPassword({
+            email: $("loginEmail").value.trim(), password: $("loginPassword").value
+        });
+        if (error) throw error;
+        setAuthMessage("Login successful. Opening EasyCanteen...");
+        showMainApp();
+        await restoreAuthSession();
+    } catch (error) { setAuthMessage("Login failed: " + error.message, true); }
+    finally { button.disabled = false; button.textContent = "Log In"; }
+});
+$("signupForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+    const name = $("fullName").value.trim();
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+    if (!name || !email || password.length < 6) { setAuthMessage("Please complete all fields. Password must contain at least 6 characters.", true); return; }
+    button.disabled = true; button.textContent = "Creating account...";
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { full_name: name } } });
+        if (error) throw error;
+        if (data.session) {
+            setAuthMessage("Account created successfully. Opening EasyCanteen...");
+            showMainApp(); await restoreAuthSession();
+        } else {
+            setAuthMessage("Registration successful! Please check your email for the verification link. After verifying, return here and log in.");
+            $("signupForm").reset(); $("signupPanel").hidden = true; $("loginPanel").hidden = false;
+        }
+    } catch (error) { setAuthMessage("Registration failed: " + error.message, true); }
+    finally { button.disabled = false; button.textContent = "Create Account"; }
+});
+
+
+/* =====================================
+   3. MODAL FUNCTIONS
+===================================== */
+
+function showModal(id) {
+    $(id).classList.add("show");
+}
+
+function hideModal(id) {
+    $(id).classList.remove("show");
+    if (id === "ordersModal" && customerOrderPoller) {
+        clearInterval(customerOrderPoller);
+        customerOrderPoller = null;
+    }
+}
+
+document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => {
+        hideModal(button.dataset.close);
+    });
+});
+
+document.querySelectorAll(".overlay").forEach(overlay => {
+    overlay.addEventListener("click", event => {
+        if (event.target === overlay) {
+            hideModal(overlay.id);
+        }
+    });
+});
+
+/* =====================================
+   4. HTML SECURITY HELPER
+===================================== */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+/* =====================================
+   5. LOAD PRODUCTS FROM SUPABASE
+===================================== */
+
+async function loadProducts() {
+
+    $("menuGrid").innerHTML =
+        "<p>Loading products...</p>";
+
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select(`
+            id,
+            name,
+            description,
+            price,
+            image_url,
+            stock,
+            is_available,
+            categories(name)
+        `)
+        .order("id");
+
+    if (error) {
+        console.error("Product loading error:", error);
+
+        $("menuGrid").innerHTML =
+            "<p>Unable to load products. Check your Supabase table columns and policies.</p>";
+
+        return;
+    }
+
+    const { data: variants, error: variantsError } = await supabaseClient
+        .from("product_variants")
+        .select("id, product_id, size_name, price, stock, is_available")
+        .order("id");
+
+    if (variantsError) {
+        console.error("Variant loading error:", variantsError);
+        $("menuGrid").innerHTML = "<p>Unable to load product sizes. Check your Supabase policies.</p>";
+        return;
+    }
+
+    // This secure RPC reads ingredient recipes without exposing inventory quantities.
+    const { data: stockStatuses, error: stockStatusError } = await supabaseClient
+        .rpc("get_menu_stock_availability");
+
+    if (stockStatusError) {
+        console.error("Ingredient availability loading error:", stockStatusError);
+        $("menuGrid").innerHTML = "<p>Unable to check menu availability. Please try again later.</p>";
+        return;
+    }
+
+    const statusByKey = new Map((stockStatuses || []).map(row => [
+        `${Number(row.product_id)}:${row.variant_id == null ? "product" : Number(row.variant_id)}`,
+        {
+            available: row.is_available === true,
+            quantity: Math.max(0, Number(row.available_quantity || 0))
+        }
+    ]));
+
+    menuItems = (data || [])
+        .filter(product => product.is_available !== false)
+        .map(product => {
+            const productVariants = (variants || [])
+                .filter(v => Number(v.product_id) === Number(product.id))
+                .map(v => {
+                    const key = `${Number(product.id)}:${Number(v.id)}`;
+                    const status = statusByKey.get(key);
+                    const availableQuantity = status
+                        ? status.quantity
+                        : Math.max(0, Number(v.stock || 0));
+                    const available = v.is_available !== false && (status ? status.available : availableQuantity > 0);
+                    return { ...v, stock: available ? availableQuantity : 0, menuAvailable: available, availableQuantity: available ? availableQuantity : 0 };
+                });
+            const productKey = `${Number(product.id)}:product`;
+            const productStatus = statusByKey.get(productKey);
+            const productQuantity = productStatus
+                ? productStatus.quantity
+                : Math.max(0, Number(product.stock ?? 0));
+            const productAvailable = productStatus ? productStatus.available : productQuantity > 0;
+            const hasAvailableVariant = productVariants.some(v => v.menuAvailable);
+            const available = productVariants.length ? hasAvailableVariant : productAvailable;
+            const availableQuantity = productVariants.length
+                ? productVariants.reduce((sum, v) => sum + (v.menuAvailable ? v.availableQuantity : 0), 0)
+                : (productAvailable ? productQuantity : 0);
+            return {
+                id: product.id,
+                name: product.name,
+                description: product.description || "",
+                price: Number(product.price),
+                stock: available ? availableQuantity : 0,
+                availableQuantity: available ? availableQuantity : 0,
+                variants: productVariants,
+                category: product.categories?.name || "Rice Meals",
+                image: product.image_url || ""
+            };
+        });
+
+    renderFilters();
+    renderMenu();
+
+    console.log("Products loaded:", menuItems);
+}
+
+/* =====================================
+   6. CATEGORY FILTERS
+===================================== */
+
+function renderFilters() {
+
+    const categories = [
+        "All",
+        ...new Set(menuItems.map(item => item.category))
+    ];
+
+    $("filters").innerHTML = categories.map(category => `
+        <button
+            class="filter ${category === activeCategory ? "active" : ""}"
+            data-category="${escapeHTML(category)}">
+            ${escapeHTML(category)}
+        </button>
+    `).join("");
+
+    document.querySelectorAll("[data-category]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            activeCategory = button.dataset.category;
+
+            renderFilters();
+            renderMenu();
+
+        });
+
+    });
+}
+
+/* =====================================
+   7. DISPLAY MENU
+===================================== */
+
+function renderMenu() {
+
+    const items = menuItems.filter(item =>
+        activeCategory === "All" ||
+        item.category === activeCategory
+    );
+
+    if (!items.length) {
+        $("menuGrid").innerHTML =
+            "<p>No products found in this category.</p>";
+        return;
+    }
+
+    $("menuGrid").innerHTML = items.map(item => `
+
+        <article class="food-card">
+
+            <div class="food-img">
+
+                ${item.image
+                    ? `<img src="${escapeHTML(item.image)}"
+                        alt="${escapeHTML(item.name)}">`
+                    : `<div style="height:100%;display:grid;place-items:center;font-size:50px">🍽️</div>`
+                }
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="food-title-row">
+
+                    <h3>${escapeHTML(item.name)}</h3>
+
+                    <span class="price">
+                        ${item.variants.length ? (item.variants.some(v => v.is_available !== false) ? "From " + peso(Math.min(...item.variants.filter(v => v.is_available !== false).map(v => Number(v.price)))) : "Unavailable") : peso(item.price)}
+                    </span>
+
+                </div>
+
+                <p>${escapeHTML(item.description)}</p>
+                <p class="auth-message" style="margin:6px 0;color:#9a762f;">
+                    ${productReviewStats[item.id] ? `★ ${productReviewStats[item.id].average.toFixed(1)} · ${productReviewStats[item.id].count} review${productReviewStats[item.id].count === 1 ? "" : "s"}` : "No reviews yet"}
+                </p>
+
+                <p class="stock-display ${item.stock <= 0 ? "out-stock" : ""}">
+                    ${item.stock > 0 ? `Available: ${item.availableQuantity}` : "Sold Out"}
+                </p>
+
+                <div class="food-actions">
+
+                    <span class="tag">
+                        ${escapeHTML(item.category)}
+                    </span>
+
+                    <button class="add-btn"
+                        data-add="${item.id}"
+                        ${item.stock <= 0 ? "disabled" : ""}>
+                        ${item.stock <= 0 ? "×" : "+"}
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    `).join("");
+
+    document.querySelectorAll(".food-card").forEach(card => {
+        card.addEventListener("click", () => {
+            renderProductDetails(card.dataset.productId);
+        });
+        card.dataset.productId = card.querySelector("[data-add]")?.dataset.add || "";
+    });
+
+    document.querySelectorAll("[data-add]").forEach(button => {
+        button.addEventListener("click", event => {
+            event.stopPropagation();
+            renderProductDetails(button.dataset.add);
+        });
+    });
+}
+
+/* =====================================
+   8. ACCOUNT ROLE / ADMIN ACCESS
+===================================== */
+
+function updateRoleUI() {
+    $("adminDashboardButton").hidden = accountRole !== "admin";
+}
+
+async function refreshAccountRole() {
+    accountRole = null;
+    updateRoleUI();
+    if (!account) return;
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", account.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Could not load account role:", error);
+        return;
+    }
+
+    accountRole = data?.role || "customer";
+    updateRoleUI();
+}
+
+$("adminDashboardButton").addEventListener("click", async () => {
+    if (!account) {
+        alert("Please log in first.");
+        return;
+    }
+    await refreshAccountRole();
+    if (accountRole !== "admin") {
+        alert("You do not have permission to open the admin dashboard.");
+        return;
+    }
+    showModal("adminModal");
+    await loadAdminOrders();
+    await loadAdminVariants();
+    await loadAdminLowStock();
+});
+
+$("refreshAdminOrders").addEventListener("click", loadAdminOrders);
+$("refreshVariants").addEventListener("click", loadAdminVariants);
+$("refreshLowStock").addEventListener("click", loadAdminLowStock);
+$("refreshAdminReviews").addEventListener("click", loadAdminProductReviews);
+document.querySelectorAll("[data-admin-tab]").forEach(button => {
+    button.addEventListener("click", () => {
+        const tab = button.dataset.adminTab;
+        document.querySelectorAll("[data-admin-tab]").forEach(item => item.classList.toggle("active", item === button));
+        document.querySelectorAll("[data-admin-panel]").forEach(panel => { panel.hidden = panel.dataset.adminPanel !== tab; });
+        if (tab === "reviews") loadAdminProductReviews();
+        if (tab === "stock") loadAdminVariants();
+        if (tab === "lowstock") loadAdminLowStock();
+    });
+});
+
+async function loadAdminProductReviews() {
+    const container = $("adminReviewsList");
+    if (!container) return;
+    await refreshAccountRole();
+    if (!account || accountRole !== "admin") {
+        container.innerHTML = '<div class="empty">Admin access is required.</div>';
+        return;
+    }
+    container.innerHTML = '<div class="empty">Loading product reviews...</div>';
+    try {
+        const { data, error } = await supabaseClient.rpc("get_admin_product_reviews");
+        if (error) throw error;
+        const reviews = data || [];
+        container.innerHTML = reviews.length ? reviews.map(review => `
+            <article class="admin-order">
+                <div class="admin-order-head">
+                    <div><strong>${escapeHTML(review.product_name || "Deleted product")}</strong>
+                        <div class="admin-order-meta">Order #${escapeHTML(String(review.order_id || "").slice(0,8))} · ${review.is_anonymous ? "Posted anonymously" : "Named review"}<br>
+                        Customer account: ${escapeHTML(review.customer_name || "Name not saved")}<br>
+                        ${review.created_at ? escapeHTML(new Date(review.created_at).toLocaleString()) : "Date unavailable"}</div>
+                    </div>
+                    <strong>${"★".repeat(Number(review.rating || 0))}${"☆".repeat(5-Number(review.rating || 0))}</strong>
+                </div>
+                <p>${escapeHTML(review.comment || "No written comment.")}</p>
+            </article>
+        `).join("") : '<div class="empty">No product reviews yet.</div>';
+    } catch (error) {
+        console.error("Admin reviews loading error:", error);
+        container.innerHTML = `<div class="empty">Unable to load reviews.<br><small>${escapeHTML(error.message || "Please try again.")}</small></div>`;
+    }
+}
+
+async function loadAdminLowStock() {
+    const container = $("adminLowStock");
+    if (!container) return;
+    const LOW_STOCK_LIMIT = 5;
+    container.innerHTML = '<div class="empty">Checking stock levels...</div>';
+    await refreshAccountRole();
+    if (!account || accountRole !== "admin") {
+        container.innerHTML = '<div class="empty">Admin access is required.</div>';
+        return;
+    }
+
+    const [productsResult, variantsResult, addonsResult] = await Promise.all([
+        supabaseClient.from("products").select("id, name, stock").order("name"),
+        supabaseClient.from("product_variants").select("id, product_id, size_name, stock, products(name)").order("product_id"),
+        supabaseClient.from("addons").select("id, name, stock").order("name")
+    ]);
+    const failed = [productsResult, variantsResult, addonsResult].find(result => result.error);
+    if (failed) {
+        console.error("Low stock loading error:", failed.error);
+        container.innerHTML = `<div class="empty">Could not check stock: ${escapeHTML(failed.error.message)}</div>`;
+        return;
+    }
+
+    const variants = variantsResult.data || [];
+    const productsWithVariants = new Set(variants.map(v => Number(v.product_id)));
+    const lowItems = [];
+    (productsResult.data || []).forEach(product => {
+        if (productsWithVariants.has(Number(product.id))) return;
+        const stock = Number(product.stock ?? 0);
+        if (stock <= LOW_STOCK_LIMIT) lowItems.push({ name: product.name, type: "Product", stock });
+    });
+    variants.forEach(variant => {
+        const stock = Number(variant.stock ?? 0);
+        if (stock <= LOW_STOCK_LIMIT) lowItems.push({ name: `${variant.products?.name || "Product"} — ${variant.size_name}`, type: "Size", stock });
+    });
+    (addonsResult.data || []).forEach(addon => {
+        const stock = Number(addon.stock ?? 0);
+        if (stock <= LOW_STOCK_LIMIT) lowItems.push({ name: addon.name, type: "Add-on", stock });
+    });
+
+    lowItems.sort((a, b) => a.stock - b.stock || a.name.localeCompare(b.name));
+    container.innerHTML = lowItems.length ? lowItems.map(item => `
+        <article class="admin-order" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div><strong>${escapeHTML(item.name)}</strong><div class="admin-order-meta">${escapeHTML(item.type)}</div></div>
+            <strong style="color:${item.stock === 0 ? "#b42318" : "#b54708"}">${item.stock === 0 ? "Out of stock" : `${item.stock} left`}</strong>
+        </article>
+    `).join("") : '<div class="empty">All items have more than 5 pieces in stock. Great!</div>';
+}
+
+async function loadAdminVariants() {
+    const container = $("adminVariantsList");
+    if (!container) return;
+    container.innerHTML = '<div class="empty">Loading stock items...</div>';
+    await refreshAccountRole();
+    if (!account || accountRole !== "admin") {
+        container.innerHTML = '<div class="empty">Admin access is required.</div>';
+        return;
+    }
+
+    const [productsResult, variantsResult, addonsResult] = await Promise.all([
+        supabaseClient.from("products").select("id, name, stock").order("name"),
+        supabaseClient.from("product_variants").select("id, product_id, size_name, price, stock, is_available, products(name)").order("product_id").order("id"),
+        supabaseClient.from("addons").select("id, name, stock").order("name")
+    ]);
+    const failed = productsResult.error || variantsResult.error || addonsResult.error;
+    if (failed) {
+        container.innerHTML = `<div class="empty">Could not load stock items: ${escapeHTML(failed.message)}</div>`;
+        return;
+    }
+
+    const stockRow = (type, id, name, stock) => `
+        <div class="admin-order" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <div style="min-width:160px;flex:1"><strong>${escapeHTML(name)}</strong><div class="admin-order-meta">Current stock: <b>${Number(stock || 0)}</b></div></div>
+            <label>Add quantity<input type="number" min="1" step="1" value="1" data-add-stock-qty="${type}-${id}" style="display:block;width:105px;padding:9px;border:1px solid var(--line);border-radius:8px"></label>
+            <button class="btn" type="button" data-add-stock="${type}" data-stock-id="${id}">Add stock</button>
+        </div>`;
+
+    const allProducts = productsResult.data || [];
+    const variants = variantsResult.data || [];
+    const addons = addonsResult.data || [];
+    const productsWithVariants = new Set(variants.map(v => Number(v.product_id)));
+    const products = allProducts.filter(p => !productsWithVariants.has(Number(p.id)));
+    container.innerHTML = `
+        <h4 style="margin:20px 0 8px">Regular Products (no sizes)</h4>
+        ${products.length ? products.map(p => stockRow("product", p.id, p.name, p.stock)).join("") : '<div class="empty">No regular products without sizes found.</div>'}
+        <h4 style="margin:24px 0 8px">Sizes / Variants</h4>
+        ${variants.length ? variants.map(v => `
+            <div class="admin-order" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+                <div style="min-width:145px;flex:1"><strong>${escapeHTML(v.products?.name || "Product")} — ${escapeHTML(v.size_name)}</strong><div class="admin-order-meta">Current stock: <b>${Number(v.stock || 0)}</b></div></div>
+                <label>Price (₱)<input type="number" min="0" step="0.01" data-variant-price="${v.id}" value="${Number(v.price)}" style="display:block;width:110px;padding:9px;border:1px solid var(--line);border-radius:8px"></label>
+                <button class="btn outline" type="button" data-save-variant-price="${v.id}">Save price</button>
+                <label>Add quantity<input type="number" min="1" step="1" value="1" data-add-stock-qty="variant-${v.id}" style="display:block;width:105px;padding:9px;border:1px solid var(--line);border-radius:8px"></label>
+                <button class="btn" type="button" data-add-stock="variant" data-stock-id="${v.id}">Add stock</button>
+            </div>`).join("") : '<div class="empty">No size records found.</div>'}
+        <h4 style="margin:24px 0 8px">Add-ons</h4>
+        ${addons.length ? addons.map(a => stockRow("addon", a.id, a.name, a.stock)).join("") : '<div class="empty">No add-ons found.</div>'}
+    `;
+
+    container.querySelectorAll("[data-add-stock]").forEach(button => {
+        button.addEventListener("click", async () => {
+            const type = button.dataset.addStock;
+            const id = Number(button.dataset.stockId);
+            const qtyInput = container.querySelector(`[data-add-stock-qty="${type}-${id}"]`);
+            const quantity = Number(qtyInput?.value);
+            if (!Number.isInteger(quantity) || quantity <= 0) {
+                alert("Enter a whole number greater than zero.");
+                return;
+            }
+            button.disabled = true;
+            const { data, error: addError } = await supabaseClient.rpc("admin_add_stock", {
+                p_item_type: type,
+                p_item_id: id,
+                p_quantity: quantity
+            });
+            button.disabled = false;
+            if (addError) {
+                alert("Could not add stock: " + addError.message);
+                return;
+            }
+            alert(`Stock added successfully. New stock: ${data}`);
+            await loadProducts();
+            await loadAdminVariants();
+            await loadAdminLowStock();
+        });
+    });
+
+    container.querySelectorAll("[data-save-variant-price]").forEach(button => {
+        button.addEventListener("click", async () => {
+            const id = Number(button.dataset.saveVariantPrice);
+            const price = Number(container.querySelector(`[data-variant-price="${id}"]`).value);
+            if (!Number.isFinite(price) || price < 0) {
+                alert("Enter a valid non-negative price.");
+                return;
+            }
+            button.disabled = true;
+            const { error: saveError } = await supabaseClient
+                .from("product_variants")
+                .update({ price })
+                .eq("id", id);
+            button.disabled = false;
+            if (saveError) {
+                alert("Could not save size price: " + saveError.message);
+                return;
+            }
+            alert("Size price updated.");
+            await loadProducts();
+            await loadAdminVariants();
+        });
+    });
+}
+async function loadAdminOrders() {
+    const container = $("adminOrdersList");
+    container.innerHTML = '<div class="empty">Loading orders...</div>';
+
+    await refreshAccountRole();
+    if (!account || accountRole !== "admin") {
+        container.innerHTML = '<div class="empty">Admin access is required.</div>';
+        return;
+    }
+
+    try {
+        const { data: orders, error } = await supabaseClient
+            .from("orders")
+            .select(`
+                id, user_id, total, status, fulfillment_type, pickup_time,
+                payment_method, payment_status, created_at,
+                order_items (product_name, quantity, unit_price, subtotal)
+            `)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        // Resolve saved customer names for the admin order receipt view.
+        const customerIds = [...new Set((orders || []).map(order => order.user_id).filter(Boolean))];
+        let customerNames = {};
+        if (customerIds.length) {
+            const { data: profiles, error: profilesError } = await supabaseClient
+                .from("profiles")
+                .select("id, full_name")
+                .in("id", customerIds);
+            if (profilesError) throw profilesError;
+            customerNames = Object.fromEntries((profiles || []).map(profile => [profile.id, profile.full_name || ""]));
+        }
+
+        // Dashboard totals are calculated from the orders returned by Supabase.
+        const allOrders = orders || [];
+        const now = new Date();
+        const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const startTomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const ordersToday = allOrders.filter(order => {
+            const created = new Date(order.created_at);
+            return created >= startToday && created < startTomorrow;
+        });
+        const paidSalesToday = ordersToday
+            .filter(order => String(order.payment_status || "unpaid").toLowerCase() === "paid")
+            .reduce((sum, order) => sum + Number(order.total || 0), 0);
+        const countByStatus = status => allOrders.filter(order => String(order.status || "").toLowerCase() === status).length;
+        const pendingCount = countByStatus("pending");
+        const preparingCount = countByStatus("preparing");
+        const readyCount = countByStatus("ready");
+        const completedCount = countByStatus("completed");
+        const overview = $("adminOverview");
+        if (overview) {
+            overview.innerHTML = `
+                <div class="admin-stat"><div class="admin-stat-label">Orders today</div><div class="admin-stat-value">${ordersToday.length}</div><div class="admin-stat-note">Orders placed today</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Paid sales today</div><div class="admin-stat-value">${peso(paidSalesToday)}</div><div class="admin-stat-note">Confirmed payments only</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Pending orders</div><div class="admin-stat-value">${pendingCount}</div><div class="admin-stat-note">All dates</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Preparing orders</div><div class="admin-stat-value">${preparingCount}</div><div class="admin-stat-note">All dates</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Ready orders</div><div class="admin-stat-value">${readyCount}</div><div class="admin-stat-note">All dates</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Completed orders</div><div class="admin-stat-value">${completedCount}</div><div class="admin-stat-note">All dates</div></div>
+            `;
+        }
+
+        // Sales report for the date selected by the admin (local calendar date).
+        const salesDateInput = $("salesReportDate");
+        if (salesDateInput && !salesDateInput.value) {
+            const localDate = new Date();
+            const localDateText = `${localDate.getFullYear()}-${String(localDate.getMonth() + 1).padStart(2, "0")}-${String(localDate.getDate()).padStart(2, "0")}`;
+            salesDateInput.value = localDateText;
+        }
+        const renderSalesReport = () => {
+            const selectedDate = salesDateInput?.value;
+            const selectedOrders = selectedDate ? allOrders.filter(order => {
+                if (!order.created_at) return false;
+                const created = new Date(order.created_at);
+                const orderDate = `${created.getFullYear()}-${String(created.getMonth() + 1).padStart(2, "0")}-${String(created.getDate()).padStart(2, "0")}`;
+                return orderDate === selectedDate;
+            }) : [];
+            const paidOrders = selectedOrders.filter(order => String(order.payment_status || "unpaid").toLowerCase() === "paid");
+            const unpaidOrders = selectedOrders.filter(order => String(order.payment_status || "unpaid").toLowerCase() !== "paid");
+            const totalOrderValue = selectedOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+            const paidSales = paidOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+            const report = $("adminSalesReport");
+            if (report) report.innerHTML = `
+                <div class="admin-stat"><div class="admin-stat-label">Orders</div><div class="admin-stat-value">${selectedOrders.length}</div><div class="admin-stat-note">Orders placed on selected date</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Total order value</div><div class="admin-stat-value">${peso(totalOrderValue)}</div><div class="admin-stat-note">Includes unpaid orders</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Paid sales</div><div class="admin-stat-value">${peso(paidSales)}</div><div class="admin-stat-note">Confirmed payments only</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Paid orders</div><div class="admin-stat-value">${paidOrders.length}</div></div>
+                <div class="admin-stat"><div class="admin-stat-label">Unpaid orders</div><div class="admin-stat-value">${unpaidOrders.length}</div></div>
+            `;
+        };
+        if (salesDateInput) salesDateInput.onchange = renderSalesReport;
+        renderSalesReport();
+
+        const recentContainer = $("adminRecentOrders");
+        if (recentContainer) {
+            const recentOrders = allOrders.slice(0, 5);
+            recentContainer.innerHTML = recentOrders.length ? recentOrders.map(order => {
+                const shortId = String(order.id).slice(0, 8);
+                const placedAt = order.created_at
+                    ? new Date(order.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+                    : "Date unavailable";
+                const status = String(order.status || "pending").toLowerCase();
+                const paymentStatus = String(order.payment_status || "unpaid").toLowerCase();
+                return `
+                    <article class="admin-order">
+                        <div class="admin-order-head">
+                            <div><strong>Order #${escapeHTML(shortId)}</strong>
+                                <div class="admin-order-meta">${escapeHTML(placedAt)} · ${escapeHTML(status.charAt(0).toUpperCase() + status.slice(1))} · Payment: ${escapeHTML(paymentStatus)}</div>
+                            </div>
+                            <strong>${peso(order.total)}</strong>
+                        </div>
+                    </article>
+                `;
+            }).join("") : '<div class="empty">No recent orders yet.</div>';
+        }
+
+        if (!orders || orders.length === 0) {
+            container.innerHTML = '<div class="empty">No customer orders found yet.</div>';
+            return;
+        }
+
+        const statuses = ["pending", "preparing", "ready", "completed"];
+        container.innerHTML = orders.map(order => {
+            const items = (order.order_items || []).map(item => `
+                <div class="cart-line">
+                    <div><strong>${escapeHTML(item.product_name)}</strong>
+                    <small>Qty: ${Number(item.quantity)} × ${peso(item.unit_price)}</small></div>
+                    <strong>${peso(item.subtotal)}</strong>
+                </div>
+            `).join("");
+            const pickup = order.pickup_time
+                ? new Date(order.pickup_time).toLocaleString([], { dateStyle:"medium", timeStyle:"short" })
+                : "Not set";
+            const selectedStatus = String(order.status || "pending").toLowerCase();
+            const options = [...new Set([...statuses, selectedStatus])].map(status =>
+                `<option value="${escapeHTML(status)}" ${status === selectedStatus ? "selected" : ""}>${escapeHTML(status.charAt(0).toUpperCase() + status.slice(1))}</option>`
+            ).join("");
+            return `
+                <article class="admin-order">
+                    <div class="admin-order-head">
+                        <div><strong>Order #${escapeHTML(order.id)}</strong>
+                            <div class="admin-order-meta">Customer: ${escapeHTML(customerNames[order.user_id] || "Name not saved")}<br>
+                            Customer UID: ${escapeHTML(order.user_id)}<br>
+                            Placed: ${escapeHTML(new Date(order.created_at).toLocaleString())}<br>
+                            Pickup: ${escapeHTML(pickup)}<br>
+                            Payment: ${escapeHTML(order.payment_method || "Not specified")} · ${escapeHTML(order.payment_status || "unpaid")}</div>
+                        </div>
+                        <strong>${peso(order.total)}</strong>
+                    </div>
+                    <div>${items || '<p class="auth-message">No item details found.</p>'}</div>
+                    <div class="admin-status-row">
+                        <label for="status-${escapeHTML(order.id)}"><strong>Order status:</strong></label>
+                        <select id="status-${escapeHTML(order.id)}" data-order-status="${escapeHTML(order.id)}">${options}</select>
+                        <button class="btn" type="button" data-save-status="${escapeHTML(order.id)}">Save status</button>
+                    </div>
+                    <div class="admin-status-row">
+                        <label for="payment-${escapeHTML(order.id)}"><strong>Payment status:</strong></label>
+                        <select id="payment-${escapeHTML(order.id)}" data-order-payment="${escapeHTML(order.id)}">
+                            <option value="unpaid" ${String(order.payment_status || "unpaid").toLowerCase() === "unpaid" ? "selected" : ""}>Unpaid</option>
+                            <option value="paid" ${String(order.payment_status || "unpaid").toLowerCase() === "paid" ? "selected" : ""}>Paid</option>
+                        </select>
+                        <button class="btn" type="button" data-save-payment="${escapeHTML(order.id)}">Save payment</button>
+                    </div>
+                </article>
+            `;
+        }).join("");
+
+        container.querySelectorAll("[data-save-status]").forEach(button => {
+            button.addEventListener("click", () => updateOrderStatus(button.dataset.saveStatus, button));
+        });
+        container.querySelectorAll("[data-save-payment]").forEach(button => {
+            button.addEventListener("click", () => updateOrderPaymentStatus(button.dataset.savePayment, button));
+        });
+    } catch (error) {
+        console.error("Admin order loading error:", error);
+        container.innerHTML = `<div class="empty">Unable to load orders.<br><small>${escapeHTML(error.message || "Please try again.")}</small></div>`;
+    }
+}
+
+async function updateOrderPaymentStatus(orderId, button) {
+    await refreshAccountRole();
+    if (!account || accountRole !== "admin") {
+        alert("Admin access is required.");
+        return;
+    }
+    const select = document.querySelector(`[data-order-payment="${CSS.escape(String(orderId))}"]`);
+    if (!select) return;
+    button.disabled = true;
+    const oldText = button.textContent;
+    button.textContent = "Saving...";
+    try {
+        const { error } = await supabaseClient
+            .from("orders")
+            .update({ payment_status: select.value })
+            .eq("id", orderId);
+        if (error) throw error;
+        alert("Payment status updated successfully.");
+        await loadAdminOrders();
+    } catch (error) {
+        console.error("Payment status update error:", error);
+        alert("Could not update payment status: " + (error.message || "Please try again."));
+    } finally {
+        button.disabled = false;
+        button.textContent = oldText;
+    }
+}
+
+async function updateOrderStatus(orderId, button) {
+    await refreshAccountRole();
+    if (!account || accountRole !== "admin") {
+        alert("Admin access is required.");
+        return;
+    }
+    const select = document.querySelector(`[data-order-status="${CSS.escape(String(orderId))}"]`);
+    if (!select) return;
+    button.disabled = true;
+    const oldText = button.textContent;
+    button.textContent = "Saving...";
+    try {
+        const { error } = await supabaseClient
+            .from("orders")
+            .update({ status: select.value })
+            .eq("id", orderId);
+        if (error) throw error;
+        alert("Order status updated successfully.");
+        await loadAdminOrders();
+    } catch (error) {
+        console.error("Order status update error:", error);
+        alert("Could not update order status: " + (error.message || "Please try again."));
+    } finally {
+        button.disabled = false;
+        button.textContent = oldText;
+    }
+}
+
+/* =====================================
+   9. STUDENT ACCOUNT NAVIGATION
+===================================== */
+
+// Authentication is handled on the separate login.html page.
+$("accountNav").addEventListener("click", async () => {
+    if (!account) {
+        showAuthGate();
+        return;
+    }
+    const confirmLogout = confirm("You are logged in. Do you want to log out?");
+    if (!confirmLogout) return;
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) { alert("Logout failed: " + error.message); return; }
+    account = null;
+    accountRole = null;
+    updateRoleUI();
+    showAuthGate();
+    alert("You have successfully logged out.");
+});
+
+/* =====================================
+   11. RESTORE LOGIN SESSION
+===================================== */
+
+async function restoreAuthSession() {
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        account = data.session
+            ? data.session.user
+            : null;
+
+        $("accountNav").textContent =
+            account ? "My account / Log out" : "Student account";
+        await refreshAccountRole();
+        if (account) showMainApp(); else showAuthGate();
+
+    } catch (error) {
+
+        console.error("Session restoration error:", error);
+
+    }
+
+}
+
+updateRoleUI();
+restoreAuthSession();
+
+supabaseClient.auth.onAuthStateChange(
+    (_event, session) => {
+
+        account = session ? session.user : null;
+        accountRole = null;
+        if (account) showMainApp(); else showAuthGate();
+        updateRoleUI();
+        $("accountNav").textContent =
+            account ? "My account / Log out" : "Student account";
+        refreshAccountRole();
+
+    }
+);
+
+/* =====================================
+   12. CUSTOMER ORDER HISTORY
+===================================== */
+
+$("myOrdersButton").addEventListener("click", async () => {
+    if (!account) {
+        alert("Please log in to view your orders.");
+        showAuthGate();
+        return;
+    }
+
+    showModal("ordersModal");
+    customerOrderStatusSnapshot = null;
+    await loadCustomerOrders();
+    if (customerOrderPoller) clearInterval(customerOrderPoller);
+    customerOrderPoller = setInterval(() => {
+        if (account && $("ordersModal").classList.contains("show")) {
+            loadCustomerOrders(true);
+        }
+    }, 15000);
+});
+
+async function loadCustomerOrders(silent = false) {
+    const container = $("ordersList");
+    if (!silent) container.innerHTML = '<div class="empty">Loading your orders...</div>';
+
+    try {
+        const { data: orders, error } = await supabaseClient
+            .from("orders")
+            .select(`
+                id,
+                total,
+                status,
+                fulfillment_type,
+                pickup_time,
+                payment_method,
+                payment_status,
+                created_at,
+                order_items (
+                    product_id,
+                    product_name,
+                    quantity,
+                    unit_price,
+                    subtotal
+                )
+            `)
+            .eq("user_id", account.id)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        const currentStatuses = Object.fromEntries((orders || []).map(order => [order.id, String(order.status || "pending").toLowerCase()]));
+        if (customerOrderStatusSnapshot) {
+            const changedOrders = (orders || []).filter(order => {
+                const previous = customerOrderStatusSnapshot[order.id];
+                const current = currentStatuses[order.id];
+                return previous && previous !== current;
+            });
+            if (changedOrders.length) {
+                const labels = changedOrders.map(order => `Order #${String(order.id).slice(0, 8)} is now ${String(order.status || "pending").toUpperCase()}`);
+                const notice = $("customerOrderNotice");
+                notice.textContent = "Order update: " + labels.join(" · ");
+                notice.classList.add("show");
+            }
+        }
+        customerOrderStatusSnapshot = currentStatuses;
+
+        if (!orders || orders.length === 0) {
+            container.innerHTML = `
+                <div class="empty">
+                    <h3>No orders yet</h3>
+                    <p>Your placed orders will appear here.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = orders.map(order => {
+            const status = String(order.status || "pending");
+            const pickup = order.pickup_time
+                ? new Date(order.pickup_time).toLocaleString([], {
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                })
+                : "Not set";
+
+            const canCancel = status.toLowerCase() === "pending";
+            const itemsHTML = (order.order_items || []).map(item => `
+                <div class="cart-line">
+                    <div>
+                        <strong>${escapeHTML(item.product_name)}</strong>
+                        <small>Qty: ${Number(item.quantity)} × ${peso(item.unit_price)}</small>
+                    </div>
+                    <strong>${peso(item.subtotal)}</strong>
+                </div>
+            `).join("");
+
+            return `
+                <article style="border:1px solid var(--line);border-radius:14px;padding:15px;margin:14px 0;">
+                    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                        <strong>Order #${escapeHTML(order.id)}</strong>
+                        <span class="tag">${escapeHTML(status.toUpperCase())}</span>
+                    </div>
+                    <p style="color:var(--muted);font-size:13px;">
+                        Placed: ${escapeHTML(new Date(order.created_at).toLocaleString())}
+                    </p>
+                    <p><strong>Pickup:</strong> ${escapeHTML(pickup)}</p>
+                    <p><strong>Payment:</strong> ${escapeHTML(order.payment_method || "Not specified")}
+                       · ${escapeHTML(order.payment_status || "unpaid")}</p>
+                    <div>${itemsHTML || '<p class="auth-message">No item details found.</p>'}</div>
+                    <div class="total-row">
+                        <span>Order total</span>
+                        <span>${peso(order.total)}</span>
+                    </div>
+                    ${canCancel ? `
+                        <button class="btn" type="button" data-cancel-order="${escapeHTML(order.id)}" style="margin-top:12px;background:#b42318;">Cancel Order</button>
+                    ` : status.toLowerCase() === "cancelled" ? `
+                        <p class="auth-message">This order has been cancelled.</p>
+                    ` : status.toLowerCase() === "completed" ? `
+                        <div class="order-product-reviews"><strong>Review your purchased products</strong>
+                        ${(order.order_items || []).filter(item => item.product_id != null).map(item => `
+                            <div class="review-box" data-review-area="${escapeHTML(order.id)}-${escapeHTML(item.product_id)}">
+                                <strong>${escapeHTML(item.product_name)}</strong>
+                                <p class="auth-message">Your review can be public with your name or anonymous.</p>
+                                <label>Rating</label>
+                                <select data-review-rating><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Good</option><option value="3">★★★ — Okay</option><option value="2">★★ — Poor</option><option value="1">★ — Very poor</option></select>
+                                <textarea data-review-comment maxlength="1000" placeholder="Write an optional comment..."></textarea>
+                                <label style="display:flex;align-items:center;gap:8px;margin:8px 0;"><input type="checkbox" data-review-anonymous> Post anonymously</label>
+                                <button class="btn" type="button" data-submit-product-review data-order-id="${escapeHTML(order.id)}" data-product-id="${escapeHTML(item.product_id)}">Submit review</button>
+                            </div>`).join("")}
+                        </div>
+                    ` : `<p class="auth-message">This order can no longer be cancelled.</p>`}
+                </article>
+            `;
+        }).join("");
+
+        container.querySelectorAll("[data-cancel-order]").forEach(button => {
+            button.addEventListener("click", () => cancelCustomerOrder(button.dataset.cancelOrder, button));
+        });
+        container.querySelectorAll("[data-submit-product-review]").forEach(button => {
+            button.addEventListener("click", () => submitProductReview(button.dataset.orderId, Number(button.dataset.productId), button));
+        });
+        await loadReviewStates(orders || []);
+
+    } catch (error) {
+        console.error("Order history loading error:", error);
+        container.innerHTML = `
+            <div class="empty">
+                Unable to load your orders.<br>
+                <small>${escapeHTML(error.message || "Please try again.")}</small>
+                <br><br>
+                <button class="btn" type="button" id="retryOrders">Try again</button>
+            </div>
+        `;
+        $("retryOrders").addEventListener("click", loadCustomerOrders);
+    }
+}
+
+async function loadReviewStates(orders) {
+    const completedIds = orders.filter(o => String(o.status).toLowerCase() === "completed").map(o => o.id);
+    if (!completedIds.length) return;
+    const { data, error } = await supabaseClient.from("order_reviews").select("order_id, product_id").in("order_id", completedIds);
+    if (error) { console.warn("Review status unavailable:", error.message); return; }
+    (data || []).forEach(review => {
+        const area = document.querySelector(`[data-review-area="${CSS.escape(String(review.order_id) + "-" + String(review.product_id))}"]`);
+        if (area) area.innerHTML = '<strong>Thank you!</strong><p class="auth-message">You already reviewed this product in this order.</p>';
+    });
+}
+
+async function submitProductReview(orderId, productId, button) {
+    if (!account) { alert("Please log in first."); return; }
+    const area = document.querySelector(`[data-review-area="${CSS.escape(String(orderId) + "-" + String(productId))}"]`);
+    const rating = Number(area?.querySelector("[data-review-rating]")?.value || 5);
+    const comment = area?.querySelector("[data-review-comment]")?.value.trim() || "";
+    const isAnonymous = !!area?.querySelector("[data-review-anonymous]")?.checked;
+    button.disabled = true; button.textContent = "Submitting...";
+    try {
+        const { error } = await supabaseClient.from("order_reviews").insert({
+            order_id: orderId, user_id: account.id, product_id: productId,
+            rating, comment: comment || null, is_anonymous: isAnonymous
+        });
+        if (error) throw error;
+        area.innerHTML = '<strong>Thank you!</strong><p class="auth-message">Your product review has been submitted.</p>';
+        await loadPublicReviews();
+    } catch (error) {
+        console.error("Review submission error:", error);
+        alert(error.code === "23505" ? "You have already reviewed this product in this order." : "Could not submit review: " + (error.message || "Please try again."));
+        button.disabled = false; button.textContent = "Submit review";
+    }
+}
+
+async function cancelCustomerOrder(orderId, button) {
+    if (!account) {
+        alert("Please log in to cancel your order.");
+        return;
+    }
+
+    if (!confirm("Are you sure you want to cancel this order?")) return;
+
+    button.disabled = true;
+    button.textContent = "Cancelling...";
+
+    try {
+        const { data, error } = await supabaseClient.rpc("cancel_customer_order", {
+            p_order_id: orderId
+        });
+        if (error) throw error;
+        if (data !== true) throw new Error("The order could not be cancelled. It may no longer be pending.");
+
+        alert("Your order has been cancelled. The stock has been returned.");
+        await loadCustomerOrders();
+    } catch (error) {
+        console.error("Order cancellation error:", error);
+        alert("Unable to cancel order: " + (error.message || "Please try again."));
+        button.disabled = false;
+        button.textContent = "Cancel Order";
+    }
+}
+
+
+/* =====================================
+   PRODUCT DETAILS BEFORE ADD-TO-CART
+===================================== */
+
+function renderProductDetails(id) {
+    const item = menuItems.find(product => String(product.id) === String(id));
+    if (!item) return;
+
+    currentItem = item;
+    $("detailsTitle").textContent = item.name;
+    $("detailsCategory").textContent = item.category || "Menu item";
+
+    const availableVariants = (item.variants || []).filter(v => v.is_available !== false && Number(v.stock) > 0);
+    const variantPrices = availableVariants.map(v => Number(v.price));
+    const priceText = variantPrices.length
+        ? (Math.min(...variantPrices) === Math.max(...variantPrices)
+            ? peso(variantPrices[0])
+            : `From ${peso(Math.min(...variantPrices))}`)
+        : peso(item.price);
+
+    const variantsHtml = (item.variants || []).length
+        ? `<h3>Sizes / Options</h3>
+           <div class="details-option-list">${item.variants.map(v =>
+                `<span class="details-option-pill">${escapeHTML(v.size_name)} · ${peso(v.price)} · ${v.menuAvailable ? `Available: ${v.availableQuantity}` : "Sold Out"}</span>`
+           ).join("")}</div>`
+        : `<h3>Options</h3><p class="auth-message">No sizes or variants listed for this product.</p>`;
+
+    const reviews = publicProductReviews.filter(r => Number(r.product_id) === Number(item.id));
+    const average = reviews.length ? reviews.reduce((sum, r) => sum + Number(r.rating), 0) / reviews.length : 0;
+    const reviewsHtml = reviews.length
+        ? reviews.slice(0, 12).map(review => `
+            <article class="details-review">
+              <div class="review-stars">${"★".repeat(Number(review.rating))}${"☆".repeat(5 - Number(review.rating))}</div>
+              <strong>${escapeHTML(review.display_name || "Customer")}</strong>
+              ${review.comment ? `<p>${escapeHTML(review.comment)}</p>` : `<p class="auth-message">Rating only</p>`}
+              <small>${escapeHTML(new Date(review.created_at).toLocaleDateString())}</small>
+            </article>`).join("")
+        : `<p class="auth-message">No reviews yet for this product.</p>`;
+
+    $("detailsContent").innerHTML = `
+      ${item.image ? `<img class="product-details-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">` : ""}
+      <div class="product-details-price">${priceText}</div>
+      <p class="product-details-description">${escapeHTML(item.description || "No product description available.")}</p>
+      <h3>Category</h3>
+      <p>${escapeHTML(item.category || "Menu item")}</p>
+      ${variantsHtml}
+      <h3>Rating &amp; Reviews</h3>
+      <p class="review-stars">${reviews.length ? `★ ${average.toFixed(1)} / 5 · ${reviews.length} review${reviews.length === 1 ? "" : "s"}` : "No ratings yet"}</p>
+      ${reviewsHtml}
+    `;
+    $("detailsChooseOptions").disabled = item.stock <= 0;
+    $("detailsChooseOptions").textContent = item.stock > 0 ? "Choose options & Add to Cart" : "Currently out of stock";
+    showModal("productDetailsModal");
+}
+
+$("detailsChooseOptions").addEventListener("click", async () => {
+    if (!currentItem) return;
+    const id = currentItem.id;
+    hideModal("productDetailsModal");
+    await openCustomize(id);
+});
+
+/* =====================================
+   13. CUSTOMIZE FOOD
+===================================== */
+
+async function openCustomize(id) {
+
+    if (!account) {
+
+        showAuthGate();
+        return;
+
+    }
+
+    currentItem = menuItems.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!currentItem || currentItem.stock <= 0) {
+
+        alert("This item is out of stock.");
+        return;
+
+    }
+
+    $("customTitle").textContent =
+        currentItem.name;
+
+    $("customDescription").textContent =
+        currentItem.description;
+
+    $("itemNote").value = "";
+    const variantField = $("variantField");
+    const variantSelect = $("variantSelect");
+    const availableVariants = (currentItem.variants || []).filter(v => v.is_available !== false && Number(v.stock) > 0);
+    variantField.hidden = availableVariants.length === 0;
+    variantSelect.innerHTML = availableVariants.map(v => `<option value="${Number(v.id)}">${escapeHTML(v.size_name)} — ${peso(v.price)} · Available: ${v.availableQuantity}</option>`).join("");
+    if (currentItem.variants?.length && !availableVariants.length) {
+        alert("This item is currently out of stock in all sizes.");
+        return;
+    }
+
+    await renderProductAddons();
+
+    showModal("customModal");
+
+}
+
+/* =====================================
+   13. LOAD ADD-ONS ASSIGNED TO THIS PRODUCT
+===================================== */
+
+async function renderProductAddons() {
+
+    const addonField = $("addonOptions").closest(".field");
+    const addonContainer = $("addonOptions");
+
+    addonContainer.innerHTML = "";
+    addonField.hidden = true;
+
+    const { data, error } = await supabaseClient
+        .from("product_addons")
+        .select(`
+            addon_id,
+            addons (
+                id,
+                name,
+                price,
+                stock,
+                is_available
+            )
+        `)
+        .eq("product_id", currentItem.id);
+
+    if (error) {
+        console.error("Add-on loading error:", error);
+        return;
+    }
+
+    const availableAddons = (data || [])
+        .map(row => row.addons)
+        .filter(addon => addon && addon.is_available !== false);
+
+    if (!availableAddons.length) {
+        return;
+    }
+
+    addonField.hidden = false;
+    addonContainer.innerHTML = availableAddons.map(addon => `
+        <div class="cart-line" style="align-items:center">
+            <div>
+                <strong>${escapeHTML(addon.name)}</strong>
+                <small>${peso(addon.price)} each · Stock: ${Number(addon.stock ?? 0)}</small>
+            </div>
+            <label class="qty">
+                <span>Qty</span>
+                <input
+                    type="number"
+                    min="0"
+                    max="${Math.max(0, Number(addon.stock ?? 0))}"
+                    value="0"
+                    data-addon-qty="${Number(addon.id)}"
+                    data-addon-name="${escapeHTML(addon.name)}"
+                    data-addon-price="${Number(addon.price)}"
+                    data-addon-stock="${Number(addon.stock ?? 0)}"
+                    style="width:68px;padding:7px;border:1px solid var(--line);border-radius:8px">
+            </label>
+        </div>
+    `).join("");
+
+}
+
+/* =====================================
+   14. DRINK ADD-ONS
+===================================== */
+
+function renderDrinkAddons() {
+
+    const drinks = menuItems.filter(item =>
+
+        item.category.toLowerCase() === "drinks" &&
+        item.stock > 0
+
+    );
+
+    $("drinkAddonOptions").innerHTML = drinks.map(drink => `
+
+        <button type="button"
+            class="choice"
+            data-drink="${drink.id}">
+
+            ${escapeHTML(drink.name)}
+            (+${peso(drink.price)})
+
+        </button>
+
+    `).join("");
+
+    document.querySelectorAll("[data-drink]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            button.classList.toggle("selected");
+
+        });
+
+    });
+
+}
+
+/* =====================================
+   14. ADD CUSTOMIZED ITEM TO CART
+===================================== */
+
+$("addCustomized").addEventListener("click", () => {
+
+    if (!currentItem || currentItem.stock <= 0) {
+        alert("This item is out of stock.");
+        return;
+    }
+
+    const selectedVariantId = currentItem.variants?.length ? Number($("variantSelect").value) : null;
+    const selectedVariant = selectedVariantId
+        ? currentItem.variants.find(v => Number(v.id) === selectedVariantId)
+        : null;
+    if (currentItem.variants?.length && (!selectedVariant || Number(selectedVariant.stock) <= 0)) {
+        alert("Please select an available size.");
+        return;
+    }
+
+    // Add the selected product/size as its own cart line.
+    cart.push({
+        key: Date.now() + Math.random(),
+        type: "product",
+        id: currentItem.id,
+        variant_id: selectedVariant ? Number(selectedVariant.id) : null,
+        name: currentItem.name + (selectedVariant ? " (" + selectedVariant.size_name + ")" : ""),
+        price: selectedVariant ? Number(selectedVariant.price) : Number(currentItem.price),
+        stock: selectedVariant ? Number(selectedVariant.stock) : Number(currentItem.stock ?? 0),
+        size: selectedVariant?.size_name || "",
+        addons: [],
+        note: $("itemNote").value,
+        qty: 1
+    });
+
+    // Add-ons have their own quantities, prices, and stock.
+    document.querySelectorAll("[data-addon-qty]").forEach(input => {
+        const qty = Number(input.value) || 0;
+        if (qty <= 0) return;
+
+        const stock = Number(input.dataset.addonStock ?? 0);
+        if (!Number.isInteger(qty) || qty > stock) {
+            alert("Please enter a valid quantity for " + input.dataset.addonName + ".");
+            return;
+        }
+
+        cart.push({
+            key: Date.now() + Math.random(),
+            type: "addon",
+            id: Number(input.dataset.addonQty),
+            name: input.dataset.addonName,
+            price: Number(input.dataset.addonPrice),
+            stock,
+            size: "",
+            addons: [],
+            note: "",
+            qty
+        });
+    });
+
+    hideModal("customModal");
+    updateCartCount();
+    alert("Item added to cart!");
+
+});
+
+/* =====================================
+   15. CART COUNT
+===================================== */
+
+function updateCartCount() {
+
+    $("cartCount").textContent =
+        cart.reduce((sum, item) => sum + item.qty, 0);
+
+}
+
+/* =====================================
+   16. DISPLAY CART
+===================================== */
+
+function renderCart() {
+
+    if (!cart.length) {
+
+        $("cartContents").innerHTML =
+            '<div class="empty">Your cart is empty.</div>';
+
+        $("checkoutArea").style.display = "none";
+
+        return;
+
+    }
+
+    $("checkoutArea").style.display = "block";
+
+    $("cartContents").innerHTML = cart.map(item => `
+
+        <div class="cart-line">
+
+            <div>
+
+                <strong>${escapeHTML(item.name)}</strong>
+
+                ${item.type === "addon" ? '<small>Add-on</small>' : ''}
+
+                <small>${peso(item.price)} each</small>
+
+                ${item.note
+                    ? `<small>Note: ${escapeHTML(item.note)}</small>`
+                    : ""}
+
+            </div>
+
+            <div class="qty">
+
+                <button data-minus="${item.key}">−</button>
+
+                <b>${item.qty}</b>
+
+                <button data-plus="${item.key}">+</button>
+
+            </div>
+
+        </div>
+
+    `).join("") + `
+
+        <div class="total-row">
+
+            <span>Total</span>
+
+            <span>
+                ${peso(cart.reduce(
+                    (sum, item) =>
+                        sum + item.price * item.qty, 0
+                ))}
+            </span>
+
+        </div>
+
+    `;
+
+    document.querySelectorAll("[data-minus]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            changeQty(button.dataset.minus, -1);
+
+        });
+
+    });
+
+    document.querySelectorAll("[data-plus]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            changeQty(button.dataset.plus, 1);
+
+        });
+
+    });
+
+}
+
+/* =====================================
+   17. CHANGE QUANTITY
+===================================== */
+
+function changeQty(key, delta) {
+
+    const item = cart.find(entry => String(entry.key) === String(key));
+    if (!item) return;
+
+    const sameItemQty = cart
+        .filter(entry => entry.type === item.type && entry.id === item.id && entry.variant_id === item.variant_id)
+        .reduce((sum, entry) => sum + entry.qty, 0);
+
+    const stock = Number(item.stock ?? 0);
+
+    if (delta > 0 && sameItemQty >= stock) {
+        alert("Not enough stock for " + item.name + ".");
+        return;
+    }
+
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(entry => entry !== item);
+
+    updateCartCount();
+    renderCart();
+
+}
+
+/* =====================================
+   18. OPEN CART
+===================================== */
+
+$("cartButton").addEventListener("click", () => {
+
+    if (!account) {
+
+        showAuthGate();
+
+        return;
+
+    }
+
+    renderCart();
+
+    showModal("cartModal");
+
+});
+
+/* =====================================
+   19. PICKUP DATE
+===================================== */
+
+const tomorrow = new Date();
+
+tomorrow.setDate(tomorrow.getDate() + 1);
+
+const localDate = date =>
+
+    `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+
+$("orderDate").min = localDate(tomorrow);
+
+$("orderDate").value = localDate(tomorrow);
+
+/* =====================================
+   20. PLACE REAL ORDER THROUGH SUPABASE RPC
+===================================== */
+
+$("placeOrder").addEventListener("click", async () => {
+
+    const date = $("orderDate").value;
+    const time = $("orderTime").value;
+    const phone = $("buyerPhone").value.trim();
+    const paymentMethod = $("payment").value;
+
+    if (!date || !time || !phone) {
+        alert("Please complete your pickup details.");
+        return;
+    }
+
+    if (!cart.length) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    if (!account) {
+        alert("Please log in before placing an order.");
+        showAuthGate();
+        return;
+    }
+
+    // Convert the selected 12-hour pickup time into a local Date,
+    // then send an ISO timestamp to Supabase.
+    const timeMatch = time.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!timeMatch) {
+        alert("Please select a valid pickup time.");
+        return;
+    }
+
+    let hour = Number(timeMatch[1]);
+    const minute = Number(timeMatch[2]);
+    const meridiem = timeMatch[3].toUpperCase();
+
+    if (meridiem === "PM" && hour !== 12) hour += 12;
+    if (meridiem === "AM" && hour === 12) hour = 0;
+
+    const pickupDate = new Date(
+        `${date}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00`
+    );
+
+    if (Number.isNaN(pickupDate.getTime())) {
+        alert("Invalid pickup date or time.");
+        return;
+    }
+
+    if (pickupDate <= new Date()) {
+        alert("Please choose a future pickup date and time.");
+        return;
+    }
+
+    // Send only item type, database ID, and quantity.
+    // Supabase calculates the actual prices and checks stock.
+    const orderItems = cart.map(item => ({
+        type: item.type,
+        id: Number(item.id),
+        qty: Number(item.qty),
+        ...(item.variant_id ? { variant_id: Number(item.variant_id) } : {})
+    }));
+
+    const button = $("placeOrder");
+    const originalButtonText = button.textContent;
+    button.disabled = true;
+    button.textContent = "Placing order...";
+
+    try {
+        // Use the customer's saved profile name instead of asking for it again at checkout.
+        const { data: customerProfile, error: profileError } = await supabaseClient
+            .from("profiles")
+            .select("full_name")
+            .eq("id", account.id)
+            .maybeSingle();
+        if (profileError) throw profileError;
+        const savedCustomerName = String(customerProfile?.full_name || "").trim();
+        if (!savedCustomerName) {
+            throw new Error("Your saved name is missing. Please add your name in your account profile before ordering.");
+        }
+
+        const { data: orderId, error } = await supabaseClient.rpc(
+            "place_order",
+            {
+                p_items: orderItems,
+                p_pickup_time: pickupDate.toISOString(),
+                p_payment_method: paymentMethod,
+                p_customer_name: savedCustomerName,
+                p_customer_phone: phone
+            }
+        );
+
+        if (error) throw error;
+        if (!orderId) {
+            throw new Error("Supabase did not return an order reference.");
+        }
+
+        const { data: savedOrder, error: orderReadError } = await supabaseClient
+            .from("orders")
+            .select("total")
+            .eq("id", orderId)
+            .single();
+
+        if (orderReadError) throw orderReadError;
+
+        const total = Number(savedOrder.total);
+
+        $("receipt").innerHTML = `
+            <p><strong>Order reference:</strong> ${escapeHTML(orderId)}</p>
+            <p><strong>Name:</strong> ${escapeHTML(name)}</p>
+            <p><strong>Contact:</strong> ${escapeHTML(phone)}</p>
+            <p><strong>Pickup:</strong> ${escapeHTML(date)} · ${escapeHTML(time)}</p>
+            <p><strong>Payment:</strong> ${escapeHTML(paymentMethod)}</p>
+            <p><strong>Items:</strong> ${cart.reduce((sum, item) => sum + item.qty, 0)}</p>
+            <p><strong>Total:</strong> ${peso(total)}</p>
+            <p class="notice">
+                Your order has been saved successfully. Please keep your order reference.
+            </p>
+        `;
+
+        hideModal("cartModal");
+        showModal("confirmModal");
+
+        cart = [];
+        updateCartCount();
+
+        // Refresh product stock shown on the menu.
+        await loadProducts();
+
+    } catch (error) {
+        console.error("Order placement error:", error);
+        alert(
+            "We couldn't place your order. No order should have been saved.\\n\\n" +
+            (error.message || "Please try again.")
+        );
+    } finally {
+        button.disabled = false;
+        button.textContent = originalButtonText;
+    }
+
+});
+
+/* =====================================
+   21. CLOSE ORDER CONFIRMATION
+===================================== */
+
+$("doneButton").addEventListener("click", () => {
+
+    hideModal("confirmModal");
+
+});
+
+async function loadPublicReviews() {
+    const box = $("publicReviews"); if (!box) return;
+    try {
+        const { data, error } = await supabaseClient.rpc("get_public_product_reviews");
+        if (error) throw error;
+        const reviews = data || [];
+        publicProductReviews = reviews;
+        productReviewStats = {};
+        reviews.forEach(review => {
+            const key = String(review.product_id);
+            if (!productReviewStats[key]) productReviewStats[key] = { total: 0, count: 0, average: 0 };
+            productReviewStats[key].total += Number(review.rating);
+            productReviewStats[key].count += 1;
+            productReviewStats[key].average = productReviewStats[key].total / productReviewStats[key].count;
+        });
+        if (menuItems.length) renderMenu();
+        if (!reviews.length) { box.innerHTML = '<div class="empty">No reviews yet. Be the first to share feedback after your order is completed!</div>'; return; }
+        const grouped = {};
+        reviews.forEach(review => {
+            const key = String(review.product_id);
+            if (!grouped[key]) grouped[key] = { name: review.product_name || "Product", reviews: [] };
+            grouped[key].reviews.push(review);
+        });
+        box.innerHTML = Object.values(grouped).map(group => {
+            const avg = group.reviews.reduce((sum, r) => sum + Number(r.rating), 0) / group.reviews.length;
+            return `<section class="product-review-group" style="margin:18px 0;">
+                <h3>${escapeHTML(group.name)} <span class="review-stars">★ ${avg.toFixed(1)}</span> <small>(${group.reviews.length} review${group.reviews.length === 1 ? "" : "s"})</small></h3>
+                ${group.reviews.slice(0, 8).map(review => `<article class="review-box">
+                    <div class="review-stars" aria-label="${Number(review.rating)} out of 5 stars">${"★".repeat(Number(review.rating))}${"☆".repeat(5-Number(review.rating))}</div>
+                    <strong>${escapeHTML(review.display_name || "Customer")}</strong>
+                    ${review.comment ? `<p>${escapeHTML(review.comment)}</p>` : '<p class="auth-message">Rating only</p>'}
+                    <small>${escapeHTML(new Date(review.created_at).toLocaleDateString())}</small>
+                </article>`).join("")}
+            </section>`;
+        }).join("");
+    } catch (error) {
+        console.warn("Public reviews could not be loaded:", error.message);
+        box.innerHTML = '<div class="empty">Customer reviews will appear here.</div>';
+    }
+}
+
+// Customer hamburger navigation
+const customerMenu = $("customerMenu");
+$("customerMenuToggle").addEventListener("click", () => {
+    $("menuLogoutButton").hidden = !account; $("menuLoginButton").hidden = !!account;
+    const opening = customerMenu.hidden; customerMenu.hidden = !opening;
+    $("customerMenuToggle").setAttribute("aria-expanded", String(opening));
+});
+function closeCustomerMenu() { customerMenu.hidden = true; $("customerMenuToggle").setAttribute("aria-expanded", "false"); }
+$("menuOrdersButton").addEventListener("click", () => { closeCustomerMenu(); $("myOrdersButton").click(); });
+$("menuProfileButton").addEventListener("click", () => {
+    closeCustomerMenu();
+    if (!account) { showAuthGate(); return; }
+    $("profileEmail").textContent = account.email || "Signed-in account"; showModal("profileModal");
+});
+$("menuLoginButton").addEventListener("click", () => { closeCustomerMenu(); showAuthGate(); });
+$("menuLogoutButton").addEventListener("click", async () => { closeCustomerMenu(); if (!account) { alert("You are not logged in."); return; } if (!confirm("Are you sure you want to log out?")) return; const {error}=await supabaseClient.auth.signOut(); if(error){alert("Logout failed: "+error.message);return;} account=null; accountRole=null; updateRoleUI(); showAuthGate(); alert("You have successfully logged out."); });
+
+/* =====================================
+   22. START WEBSITE
+===================================== */
+
+console.log("EasyCanteen started.");
+
+loadProducts();
+loadPublicReviews();
+
+</script>
+</div>
+
+</body>
+</html>
